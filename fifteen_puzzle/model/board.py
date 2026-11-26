@@ -57,7 +57,7 @@ class Board:
         cls,
         grid: Sequence[Sequence[Optional[int]]],
     ) -> "Board":
-        """Построить поле из двумерной матрицы чисел (``None`` или ``0`` — пусто).
+        """Построить поле из матрицы чисел (``None`` или ``0`` — пусто).
 
         :raises InvalidTileSetError: неверные размеры или дубликаты/пропуски.
         """
@@ -84,7 +84,8 @@ class Board:
                     tile = Tile(value)
                     if tile.number in seen:
                         raise InvalidTileSetError(
-                            f"Фишка №{tile.number} встречается более одного раза."
+                            f"Фишка №{tile.number} встречается "
+                            "более одного раза."
                         )
                     seen.add(tile.number)
                     line.append(tile)

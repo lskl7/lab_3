@@ -33,7 +33,7 @@ _DIRECTION_KEYS: dict[str, Direction] = {
 
 
 class MainWindow:
-    """Главное окно: меню, строка состояния, масштабируемое поле, статистика."""
+    """Окно с меню, строкой состояния, масштабируемым полем и статистикой."""
 
     def __init__(self, root: tk.Tk) -> None:
         self._root = root

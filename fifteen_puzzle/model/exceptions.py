@@ -15,7 +15,8 @@ class InvalidTileNumberError(FifteenPuzzleError):
 
     def __init__(self, number: int, max_number: int) -> None:
         super().__init__(
-            f"Номер фишки должен быть от 1 до {max_number}, получено: {number}."
+            f"Номер фишки должен быть от 1 до {max_number}, "
+            f"получено: {number}."
         )
         self.number = number
         self.max_number = max_number
@@ -40,7 +41,7 @@ class EmptyCellClickError(FifteenPuzzleError):
 
 
 class InvalidMoveError(FifteenPuzzleError):
-    """Выбранная фишка не граничит с пустой клеткой по горизонтали/вертикали."""
+    """Выбранная фишка не граничит с пустой клеткой."""
 
     def __init__(self, row: int, col: int) -> None:
         super().__init__(

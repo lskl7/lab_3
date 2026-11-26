@@ -38,7 +38,7 @@ class BoardGeometry:
         return left, top, left + self.side, top + self.side
 
     def cell_at(self, x: float, y: float) -> Optional[tuple[int, int]]:
-        """Координаты клетки ``(row, col)`` под точкой или ``None`` вне поля."""
+        """Клетка ``(row, col)`` под точкой или ``None`` вне поля."""
         if self.cell == 0:
             return None
         left, top = self.origin
