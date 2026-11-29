@@ -1,4 +1,4 @@
-"""Одна партия головоломки «Игра в 15»."""
+"""Одна партия головоломки"""
 
 from dataclasses import dataclass
 from enum import Enum, auto
@@ -15,7 +15,7 @@ from fifteen_puzzle.model.tile import Direction, Position, Tile
 
 
 class GameStatus(Enum):
-    """Текущее состояние партии."""
+    """Текущее состояние партии"""
 
     IN_PROGRESS = auto()
     SOLVED = auto()
@@ -23,7 +23,7 @@ class GameStatus(Enum):
 
 @dataclass(frozen=True)
 class Move:
-    """Запись об одном выполненном перемещении фишки."""
+    """Запись об одном выполненном перемещении фишки"""
 
     tile: Tile
     from_pos: Position
@@ -31,7 +31,7 @@ class Move:
 
 
 class Game:
-    """Партия головоломки: управление ходами, историей и проверкой победы."""
+    """Партия головоломки: управление ходами, историей и проверкой победы"""
 
     def __init__(self, board: Optional[Board] = None) -> None:
         initial = board.copy() if board is not None else shuffle_board()
@@ -47,32 +47,26 @@ class Game:
 
     @property
     def is_solved(self) -> bool:
-        """Собрана ли головоломка."""
+        """Собрана ли головоломка"""
         return self.status is GameStatus.SOLVED
 
     @property
     def moves_count(self) -> int:
-        """Количество ходов, сделанных в текущей партии."""
+        """Количество ходов, сделанных в текущей партии"""
         return len(self._history)
 
     @property
     def can_undo(self) -> bool:
-        """Доступна ли отмена последнего хода."""
+        """Доступна ли отмена последнего хода"""
         return bool(self._history) and not self.is_solved
 
     @property
     def history(self) -> tuple[Move, ...]:
-        """Неизменяемая история совершённых ходов."""
+        """Неизменяемая история совершённых ходов"""
         return tuple(self._history)
 
     def make_move(self, position: Position) -> Move:
-        """Сдвинуть фишку в клетке ``position`` в пустую клетку.
-
-        :raises GameAlreadySolvedError: головоломка уже собрана.
-        :raises InvalidPositionError: координаты вне поля.
-        :raises EmptyCellClickError: нажата пустая клетка.
-        :raises InvalidMoveError: фишка не соседствует с пустой клеткой.
-        """
+        """Сдвинуть фишку в клетке ``position``"""
         if self.is_solved:
             raise GameAlreadySolvedError()
         tile, target = self.board.slide(position)
@@ -82,11 +76,7 @@ class Game:
         return move
 
     def make_direction_move(self, direction: Direction) -> Move:
-        """Сдвинуть фишку в указанном направлении с клавиатуры.
-
-        :raises GameAlreadySolvedError: головоломка уже собрана.
-        :raises InvalidDirectionError: сдвиг в эту сторону невозможен.
-        """
+        """Сдвинуть фишку в указанном направлении с клавиатуры"""
         if self.is_solved:
             raise GameAlreadySolvedError()
         tile, source, target = self.board.slide_direction(direction)
@@ -96,11 +86,7 @@ class Game:
         return move
 
     def undo(self) -> Move:
-        """Отменить последний выполненный ход.
-
-        :raises GameAlreadySolvedError: завершённую партию нельзя откатить.
-        :raises NoMovesToUndoError: история ходов пуста.
-        """
+        """Отменить последний выполненный ход"""
         if self.is_solved:
             raise GameAlreadySolvedError()
         if not self._history:
@@ -110,7 +96,7 @@ class Game:
         return last_move
 
     def restart(self) -> None:
-        """Вернуть поле в исходную расстановку текущей партии."""
+        """Вернуть поле в исходную расстановку текущей партии"""
         self.board = self._initial_board.copy()
         self._history.clear()
         self.status = (
@@ -119,13 +105,13 @@ class Game:
         )
 
     def correct_positions(self) -> frozenset[Position]:
-        """Множество позиций, на которых фишки уже стоят на своих местах."""
+        """Множество позиций, на которых фишки уже стоят на своих местах"""
         return frozenset(
             pos for pos in self.board.positions()
             if self.board.is_tile_in_place(pos)
         )
 
     def _update_status(self) -> None:
-        """Пересчитать статус партии после хода."""
+        """Пересчитать статус партии после хода"""
         if is_solved(self.board):
             self.status = GameStatus.SOLVED

@@ -1,4 +1,4 @@
-"""Слой представления (GUI на Tkinter)."""
+"""Слой представления"""
 
 from fifteen_puzzle.view.main_window import MainWindow
 from fifteen_puzzle.view.user_actions import UserActions

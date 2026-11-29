@@ -1,4 +1,4 @@
-"""Масштабируемый холст игрового поля «Игры в 15»."""
+"""Масштабируемый холст игрового поля «Игры в 15»"""
 
 import tkinter as tk
 from typing import Callable, Optional
@@ -12,7 +12,7 @@ CellHandler = Callable[[int, int], None]
 
 
 class BoardCanvas(tk.Canvas):
-    """Игровое поле 4×4, автоматически масштабируемое при ресайзе окна."""
+    """Игровое поле 4×4, автоматически масштабируемое при ресайзе окна"""
 
     def __init__(self, master: tk.Misc, on_cell_click: CellHandler) -> None:
         super().__init__(
@@ -26,7 +26,7 @@ class BoardCanvas(tk.Canvas):
         self.bind("<Button-1>", self._handle_click)
 
     def show(self, state: ViewState) -> None:
-        """Сохранить новый снимок состояния и перерисовать поле."""
+        """Сохранить новый снимок состояния и перерисовать поле"""
         self._state = state
         self.configure(cursor="arrow" if state.locked else "hand2")
         self._redraw()
@@ -51,7 +51,6 @@ class BoardCanvas(tk.Canvas):
         if geometry.side <= 0:
             return
 
-        # Подложка и внешняя рамка игрового поля.
         frame_pad = max(geometry.cell * 0.08, 4)
         bx1, by1, bx2, by2 = geometry.board_rect
         self.create_rectangle(
@@ -117,6 +116,5 @@ class BoardCanvas(tk.Canvas):
 
 
 def _shrink(rect: Rect, padding: float) -> Rect:
-    """Уменьшить прямоугольник на ``padding`` пикселей с каждой стороны."""
     x1, y1, x2, y2 = rect
     return x1 + padding, y1 + padding, x2 - padding, y2 - padding

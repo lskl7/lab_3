@@ -1,4 +1,4 @@
-"""Цветовая палитра и шрифты интерфейса «Игры в 15»."""
+"""Цветовая палитра и шрифты интерфейса"""
 
 BACKGROUND = "#f3efe6"
 BOARD_BG = "#c7b9a5"
@@ -19,7 +19,7 @@ STATUS_FONT = ("Helvetica", 15, "bold")
 STATS_FONT = ("Helvetica", 11)
 TILE_FONT_FAMILY = "Helvetica"
 
-#: Ширина рамки поля и фишек в пикселях.
+#: Ширина рамки поля и фишек в пикселях
 BOARD_BORDER_WIDTH = 3
 TILE_BORDER_WIDTH = 2
 

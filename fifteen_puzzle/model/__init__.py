@@ -1,5 +1,3 @@
-"""Доменная модель головоломки «Игра в 15»."""
-
 from fifteen_puzzle.model.board import Board
 from fifteen_puzzle.model.exceptions import (
     EmptyCellClickError,

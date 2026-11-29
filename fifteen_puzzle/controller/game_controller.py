@@ -1,4 +1,4 @@
-"""Контроллер головоломки «Игра в 15»."""
+"""Контроллер"""
 
 from typing import Optional
 
@@ -21,12 +21,12 @@ VICTORY_TITLE = "Победа!"
 
 
 def _tile_label(tile: Optional[Tile]) -> str:
-    """Текстовая подпись фишки или пустая строка для свободной клетки."""
+    """Текстовая подпись фишки или пустая строка для свободной клетки"""
     return tile.label if tile is not None else ""
 
 
 def _moves_word(count: int) -> str:
-    """Склонение слова «ход» для русского интерфейса."""
+    """Склонение слова «ход» для русского интерфейса"""
     remainder_100 = count % 100
     remainder_10 = count % 10
     if 11 <= remainder_100 <= 14:
@@ -39,12 +39,7 @@ def _moves_word(count: int) -> str:
 
 
 class GameController:
-    """Обрабатывает действия пользователя и связывает модель с представлением.
-
-    Все ожидаемые ошибки предметной области (``FifteenPuzzleError``)
-    перехватываются внутри обработчиков и отображаются пользователю через
-    ``GameView.show_error``, поэтому работа программы не прерывается.
-    """
+    """Обрабатывает действия пользователя и связывает модель с представлением"""
 
     def __init__(
         self,
@@ -58,16 +53,16 @@ class GameController:
 
     @property
     def window_size(self) -> WindowSize:
-        """Текущий размер главного окна."""
+        """Текущий размер главного окна"""
         return self._window_size
 
     def start(self) -> None:
-        """Инициализировать размер окна и отобразить начальное поле."""
+        """Инициализировать размер окна и отобразить начальное поле"""
         self._view.apply_window_size(self._window_size)
         self._refresh()
 
     def handle_cell_click(self, row: int, col: int) -> None:
-        """Обработать щелчок по клетке ``(row, col)``."""
+        """Обработать щелчок по клетке ``(row, col)``"""
         try:
             self._session.make_move(Position(row, col))
         except FifteenPuzzleError as error:
@@ -76,7 +71,7 @@ class GameController:
         self._after_move()
 
     def handle_direction(self, direction: Direction) -> None:
-        """Обработать сдвиг фишки клавишами-стрелками или WASD."""
+        """Обработать сдвиг фишки клавишами-стрелками или WASD"""
         try:
             self._session.make_direction_move(direction)
         except FifteenPuzzleError as error:
@@ -85,7 +80,7 @@ class GameController:
         self._after_move()
 
     def handle_undo(self) -> None:
-        """Отменить последний ход."""
+        """Отменить последний ход"""
         try:
             self._session.undo()
         except FifteenPuzzleError as error:
@@ -94,30 +89,27 @@ class GameController:
         self._refresh()
 
     def handle_restart(self) -> None:
-        """Начать текущую расстановку заново."""
+        """Начать текущую расстановку заново"""
         self._session.restart_puzzle()
         self._refresh()
 
     def handle_new_game(self) -> None:
-        """Сгенерировать новую партию с сохранением статистики."""
+        """Сгенерировать новую партию с сохранением статистики"""
         self._session.new_game()
         self._refresh()
 
     def handle_reset_stats(self) -> None:
-        """Обнулить статистику рекордов и начать новую игру."""
+        """Обнулить статистику рекордов и начать новую игру"""
         self._session.reset_statistics()
         self._refresh()
 
     def handle_window_size(self, size: WindowSize) -> None:
-        """Применить выбранный готовый размер окна."""
+        """Применить выбранный готовый размер окна"""
         self._window_size = size
         self._view.apply_window_size(size)
 
     def handle_custom_window_size(self, width: str, height: str) -> bool:
-        """Проверить и применить размер окна, введённый вручную.
-
-        :returns: ``True``, если размер корректен и применён.
-        """
+        """Проверить и применить размер окна, введённый вручную"""
         try:
             size = WindowSize.parse(width, height)
         except FifteenPuzzleError as error:
@@ -127,11 +119,11 @@ class GameController:
         return True
 
     def handle_exit(self) -> None:
-        """Завершить работу приложения."""
+        """Завершить работу приложения"""
         self._view.close()
 
     def _after_move(self) -> None:
-        """Обновить интерфейс после хода и поздравить при победе."""
+        """Обновить интерфейс после хода и поздравить при победе"""
         self._refresh()
         game = self._session.game
         if game.is_solved:
@@ -142,11 +134,11 @@ class GameController:
             )
 
     def _refresh(self) -> None:
-        """Передать представлению актуальный снимок состояния."""
+        """Передать представлению актуальный снимок состояния"""
         self._view.render(self._build_state())
 
     def _build_state(self) -> ViewState:
-        """Сформировать неизменяемый снимок состояния для представления."""
+        """Сформировать неизменяемый снимок состояния для представления"""
         game = self._session.game
         return ViewState(
             cells=self._cells(game),
@@ -160,7 +152,7 @@ class GameController:
 
     @staticmethod
     def _cells(game: Game) -> Cells:
-        """Преобразовать поле в матрицу строк для отрисовки."""
+        """Преобразовать поле в матрицу строк для отрисовки"""
         board = game.board
         indices = range(board.size)
         return tuple(
@@ -169,7 +161,7 @@ class GameController:
         )
 
     def _status_text(self) -> str:
-        """Текст верхней строки состояния."""
+        """Текст верхней строки состояния"""
         game = self._session.game
         moves = game.moves_count
         if game.status is GameStatus.SOLVED:
@@ -181,7 +173,7 @@ class GameController:
         )
 
     def _stats_text(self) -> str:
-        """Текст нижней панели статистики."""
+        """Текст нижней панели статистики"""
         stats = self._session.stats
         best = "—" if stats.best_moves is None else str(stats.best_moves)
         return f"Решено: {stats.games_solved}    |    Лучший результат: {best}"

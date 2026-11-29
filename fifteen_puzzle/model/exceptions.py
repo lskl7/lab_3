@@ -1,17 +1,11 @@
-"""Исключения предметной области головоломки «Игра в 15».
-
-Все ожидаемые ошибки наследуются от ``FifteenPuzzleError``, благодаря чему
-контроллер перехватывает их единообразно и уведомляет пользователя через
-графический интерфейс, не допуская аварийного выхода из программы.
-"""
-
+"""Исключения предметной области головоломки"""
 
 class FifteenPuzzleError(Exception):
-    """Базовое исключение приложения «Игра в 15»."""
+    """Базовое исключение приложения"""
 
 
 class InvalidTileNumberError(FifteenPuzzleError):
-    """Номер фишки выходит за допустимый диапазон 1..15."""
+    """Номер фишки выходит за допустимый диапазон 1..15"""
 
     def __init__(self, number: int, max_number: int) -> None:
         super().__init__(
@@ -23,7 +17,7 @@ class InvalidTileNumberError(FifteenPuzzleError):
 
 
 class InvalidPositionError(FifteenPuzzleError):
-    """Координаты клетки выходят за пределы игрового поля."""
+    """Координаты клетки выходят за пределы игрового поля"""
 
     def __init__(self, row: int, col: int) -> None:
         super().__init__(f"Клетка ({row}, {col}) находится вне поля.")
@@ -32,7 +26,7 @@ class InvalidPositionError(FifteenPuzzleError):
 
 
 class EmptyCellClickError(FifteenPuzzleError):
-    """Попытка выполнить ход по пустой клетке."""
+    """Попытка выполнить ход по пустой клетке"""
 
     def __init__(self) -> None:
         super().__init__(
@@ -41,7 +35,7 @@ class EmptyCellClickError(FifteenPuzzleError):
 
 
 class InvalidMoveError(FifteenPuzzleError):
-    """Выбранная фишка не граничит с пустой клеткой."""
+    """Выбранная фишка не граничит с пустой клеткой"""
 
     def __init__(self, row: int, col: int) -> None:
         super().__init__(
@@ -53,7 +47,7 @@ class InvalidMoveError(FifteenPuzzleError):
 
 
 class InvalidDirectionError(FifteenPuzzleError):
-    """В указанном направлении нет фишки, которую можно сдвинуть."""
+    """В указанном направлении нет фишки, которую можно сдвинуть"""
 
     def __init__(self, direction_name: str) -> None:
         super().__init__(
@@ -64,14 +58,14 @@ class InvalidDirectionError(FifteenPuzzleError):
 
 
 class GameAlreadySolvedError(FifteenPuzzleError):
-    """Попытка изменить поле после того, как головоломка уже решена."""
+    """Попытка изменить поле после того, как головоломка уже решена"""
 
     def __init__(self) -> None:
         super().__init__("Головоломка уже решена. Начните новую игру.")
 
 
 class UnsolvableBoardError(FifteenPuzzleError):
-    """Конфигурация поля математически не имеет решения."""
+    """Конфигурация поля математически не имеет решения"""
 
     def __init__(self) -> None:
         super().__init__(
@@ -81,18 +75,18 @@ class UnsolvableBoardError(FifteenPuzzleError):
 
 
 class InvalidTileSetError(FifteenPuzzleError):
-    """Матрица поля имеет неверный размер или некорректный набор фишек."""
+    """Матрица поля имеет неверный размер или некорректный набор фишек"""
 
     def __init__(self, message: str) -> None:
         super().__init__(message)
 
 
 class NoMovesToUndoError(FifteenPuzzleError):
-    """Попытка отменить ход при пустой истории ходов."""
+    """Попытка отменить ход при пустой истории ходов"""
 
     def __init__(self) -> None:
         super().__init__("Нет ходов для отмены.")
 
 
 class InvalidWindowSizeError(FifteenPuzzleError):
-    """Некорректный размер окна, заданный пользователем."""
+    """Некорректный размер окна, заданный пользователем"""

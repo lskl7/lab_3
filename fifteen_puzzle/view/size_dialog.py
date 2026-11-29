@@ -1,4 +1,4 @@
-"""Диалоговое окно для ввода произвольного размера окна."""
+"""Диалоговое окно для ввода произвольного размера окна"""
 
 import tkinter as tk
 from tkinter import ttk
@@ -6,13 +6,11 @@ from typing import Callable
 
 from fifteen_puzzle.model import WindowSize
 
-#: Обработчик подтверждения: получает строки ширины и высоты и возвращает
-#: ``True``, если размер корректен и диалог можно закрыть.
 SubmitHandler = Callable[[str, str], bool]
 
 
 class WindowSizeDialog(tk.Toplevel):
-    """Модальное окно настройки ширины и высоты главного окна."""
+    """Модальное окно настройки ширины и высоты главного окна"""
 
     def __init__(
         self,

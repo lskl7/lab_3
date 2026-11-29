@@ -1,4 +1,4 @@
-"""Контроллер и контракты взаимодействия со слоем представления."""
+"""Контроллер и контракты взаимодействия со слоем представления"""
 
 from fifteen_puzzle.controller.game_controller import GameController
 from fifteen_puzzle.controller.view_protocol import GameView

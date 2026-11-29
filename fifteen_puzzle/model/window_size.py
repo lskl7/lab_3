@@ -1,4 +1,4 @@
-"""Размер главного окна приложения."""
+"""Размер главного окна приложения"""
 
 from dataclasses import dataclass
 
@@ -7,11 +7,6 @@ from fifteen_puzzle.model.exceptions import InvalidWindowSizeError
 
 @dataclass(frozen=True)
 class WindowSize:
-    """Допустимый размер окна в пикселях.
-
-    Ограничения гарантируют, что поле 4×4, строка состояния и панель
-    статистики всегда помещаются в окно, а само окно — на экран.
-    """
 
     MIN_WIDTH = 360
     MIN_HEIGHT = 440
@@ -35,11 +30,7 @@ class WindowSize:
 
     @classmethod
     def parse(cls, width: str, height: str) -> "WindowSize":
-        """Создать размер из строк, введённых пользователем.
-
-        :raises InvalidWindowSizeError: значения не являются целыми
-            числами или выходят за допустимые границы.
-        """
+        """Создать размер из строк, введённых пользователем"""
         try:
             return cls(int(width.strip()), int(height.strip()))
         except ValueError:
@@ -48,7 +39,6 @@ class WindowSize:
             ) from None
 
     def as_geometry(self) -> str:
-        """Строка геометрии в формате tkinter, например ``"500x580"``."""
         return f"{self.width}x{self.height}"
 
 

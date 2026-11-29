@@ -1,4 +1,4 @@
-"""Главное окно приложения — реализация ``GameView`` на Tkinter."""
+"""Главное окно приложения — реализация ``GameView`` на Tkinter"""
 
 import logging
 import tkinter as tk
@@ -19,7 +19,6 @@ logger = logging.getLogger(__name__)
 
 TITLE = "Игра в 15"
 
-#: Соответствие клавиш управления направлениям сдвига фишек.
 _DIRECTION_KEYS: dict[str, Direction] = {
     "<Up>": Direction.UP,
     "<Down>": Direction.DOWN,
@@ -33,7 +32,7 @@ _DIRECTION_KEYS: dict[str, Direction] = {
 
 
 class MainWindow:
-    """Окно с меню, строкой состояния, масштабируемым полем и статистикой."""
+    """Окно с меню, строкой состояния, масштабируемым полем и статистикой"""
 
     def __init__(self, root: tk.Tk) -> None:
         self._root = root
@@ -51,7 +50,6 @@ class MainWindow:
         self._stats = self._label(theme.STATS_FONT, theme.MUTED_TEXT)
 
     def attach(self, actions: UserActions) -> None:
-        """Подключить обработчики контроллера и построить виджеты окна."""
         self._actions = actions
         self._root.config(
             menu=MainMenu(
@@ -63,8 +61,7 @@ class MainWindow:
                 version=__version__,
             )
         )
-        # Панель статистики упаковывается до холста, чтобы при уменьшении
-        # окна растягиваемое поле не вытесняло её за пределы экрана.
+
         self._status.pack(side=tk.TOP, pady=(12, 2))
         self._stats.pack(side=tk.BOTTOM, pady=(2, 12))
         self._board = BoardCanvas(self._root, actions.handle_cell_click)
@@ -74,10 +71,9 @@ class MainWindow:
         self._root.protocol("WM_DELETE_WINDOW", actions.handle_exit)
 
     def run(self) -> None:
-        """Запустить главный цикл обработки событий Tkinter."""
         self._root.mainloop()
 
-    # --- реализация протокола GameView -----------------------------------
+    #реализация протокола GameView
 
     def render(self, state: ViewState) -> None:
         self._status.configure(text=state.status)
@@ -98,7 +94,7 @@ class MainWindow:
     def close(self) -> None:
         self._root.destroy()
 
-    # --- вспомогательные методы ------------------------------------------
+
 
     def _label(self, font: tuple, color: str) -> tk.Label:
         return tk.Label(
@@ -109,7 +105,6 @@ class MainWindow:
         )
 
     def _bind_shortcuts(self, actions: UserActions) -> None:
-        """Привязать горячие клавиши меню и клавиатурного управления."""
         self._root.bind("<Control-n>", lambda _e: actions.handle_new_game())
         self._root.bind("<Control-r>", lambda _e: actions.handle_restart())
         self._root.bind("<Control-z>", lambda _e: actions.handle_undo())
@@ -123,7 +118,6 @@ class MainWindow:
     def _open_size_dialog(self) -> None:
         if self._actions is None:
             return
-        # До подтверждения ввода в меню остаётся отмечен текущий размер.
         self._size_choice.set(_preset_label(self._actions.window_size))
         WindowSizeDialog(
             self._root,
@@ -150,7 +144,6 @@ class MainWindow:
 
 
 def _preset_label(size: WindowSize) -> str:
-    """Название готового пресета или ``CUSTOM_SIZE`` для произвольного."""
     for label, preset in WINDOW_SIZE_PRESETS.items():
         if preset == size:
             return label

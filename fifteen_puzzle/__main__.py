@@ -1,5 +1,3 @@
-"""Запуск приложения командой ``python -m fifteen_puzzle``."""
-
 import logging
 import sys
 
@@ -7,7 +5,6 @@ from fifteen_puzzle.app import run
 
 
 def main() -> int:
-    """Запустить приложение и вернуть код завершения процесса."""
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(message)s",

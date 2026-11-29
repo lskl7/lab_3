@@ -1,4 +1,4 @@
-"""Главное меню приложения «Игра в 15»."""
+"""Главное меню приложения"""
 
 import tkinter as tk
 from typing import Callable
@@ -6,7 +6,7 @@ from typing import Callable
 from fifteen_puzzle.model import WINDOW_SIZE_PRESETS
 from fifteen_puzzle.view.user_actions import UserActions
 
-#: Значение переключателя, когда выбран пользовательский размер окна.
+
 CUSTOM_SIZE = "custom"
 
 RULES_TEXT = (
@@ -36,7 +36,6 @@ ABOUT_TEXT = (
 
 
 class MainMenu(tk.Menu):
-    """Меню «Игра», «Настройки» и «Справка»."""
 
     def __init__(
         self,

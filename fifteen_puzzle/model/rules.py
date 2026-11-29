@@ -1,4 +1,4 @@
-"""Математические правила, инварианты и генерация поля «Игры в 15»."""
+"""Математические правила, инварианты и генерация поля"""
 
 import random
 from typing import Optional
@@ -6,12 +6,11 @@ from typing import Optional
 from fifteen_puzzle.model.board import Board
 from fifteen_puzzle.model.tile import Position
 
-#: Число случайных ходов при перемешивании собранного поля.
 DEFAULT_SHUFFLE_MOVES = 120
 
 
 def is_solved(board: Board) -> bool:
-    """Проверить, собрана ли головоломка в каноническом порядке 1..15."""
+    """Проверить, собрана ли головоломка в каноническом порядке 1..15"""
     expected = 1
     last_pos = Position(board.size - 1, board.size - 1)
     for pos in board.positions():
@@ -25,11 +24,7 @@ def is_solved(board: Board) -> bool:
 
 
 def count_inversions(board: Board) -> int:
-    """Подсчитать число инверсий перестановки фишек в строчном обходе.
-
-    Инверсией называется пара фишек ``(a, b)``, в которой ``a`` расположена
-    раньше ``b``, но ``a > b``. Пустая клетка в подсчёте не участвует.
-    """
+    """Подсчитать число инверсий перестановки фишек в строчном обходе"""
     sequence = [
         tile.number
         for pos in board.positions()
@@ -44,13 +39,7 @@ def count_inversions(board: Board) -> int:
 
 
 def is_solvable(board: Board) -> bool:
-    """Проверить математическую разрешимость конфигурации поля.
-
-    Для поля чётной размерности ``N × N`` (в частности ``4 × 4``) позиция
-    разрешима тогда и только тогда, когда сумма числа инверсий и номера
-    строки пустой клетки, считаемого снизу (от 1 до N), нечётна.
-    Для нечётного ``N`` требуется чётное число инверсий.
-    """
+    """Проверить математическую разрешимость конфигурации поля"""
     inversions = count_inversions(board)
     if board.size % 2 == 1:
         return inversions % 2 == 0
@@ -59,7 +48,7 @@ def is_solvable(board: Board) -> bool:
 
 
 def manhattan_heuristic(board: Board) -> int:
-    """Сумма манхэттенских расстояний всех фишек до их целевых позиций."""
+    """Сумма манхэттенских расстояний всех фишек до их целевых позиций"""
     total = 0
     for pos in board.positions():
         tile = board.get(pos)
@@ -72,12 +61,7 @@ def shuffle_board(
     moves: int = DEFAULT_SHUFFLE_MOVES,
     rng: Optional[random.Random] = None,
 ) -> Board:
-    """Сгенерировать гарантированно разрешимое, но не собранное поле.
-
-    Перемешивание выполняется серией допустимых случайных сдвигов от
-    собранного состояния без немедленного отката предыдущего шага,
-    что сохраняет инвариант разрешимости.
-    """
+    """Сгенерировать гарантированно разрешимое, но не собранное поле"""
     generator = rng if rng is not None else random.Random()
     board = Board.solved()
     previous_empty: Optional[Position] = None

@@ -1,5 +1,3 @@
-# Makefile для запуска приложения «Игра в 15» под Windows.
-
 PYTHON ?= python
 
 .PHONY: run
